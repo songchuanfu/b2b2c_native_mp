@@ -1,0 +1,37 @@
+.popins-switch{
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    height: 84rpx;
+    border-bottom: 2rpx solid rgba(0,0,0,.15);
+}
+.popins-switch .item{
+    display: inline-block;
+    height: 82rpx;
+    line-height: 80rpx;
+    width: 50%;
+    padding: 0 15rpx;
+    text-align: center;
+    font-size: 30rpx;
+}
+.popins-switch .item.active{
+    color: #f42424;
+    border-bottom: 4rpx solid #f42424;
+}
+.points-container{
+    padding-top: 84rpx;
+}
+.value{
+    text-align: right !important;
+}
+.time{
+  font-size: 28rpx;
+}
+.reason{
+  font-size: 24rpx;
+  line-height: 1.2;
+  color: #666;
+}

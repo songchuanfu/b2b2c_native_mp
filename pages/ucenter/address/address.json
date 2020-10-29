@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "收货地址",
+  "usingComponents": {
+    "en-empty": "../../../components/empty/empty",
+    "mp-slideview": "../../weui-miniprogram/slideview/slideview"
+  }
+}

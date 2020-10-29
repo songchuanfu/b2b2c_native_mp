@@ -1,0 +1,98 @@
+<wxs src="../../../../utils/wxs.wxs" module="apply"/>
+<view class="apply-constainer" style="margin-bottom: 200rpx">
+    <!-- 售后商品 -->
+    <view class="sku-list">
+      <view class="item-sku" wx:for="{{skuList}}" wx:for-item="sku" wx:key="index">
+      <view class="img"><image src="{{sku.goods_image}}"></image></view>
+      <view class="sku-detail">
+        <text class="goods-name">{{sku.name}}</text>
+        <view class="sku-spec" wx:if="{{sku.spec_list}}">{{sku.skuName}}</view>
+        <view  wx:if="{{sku.promotion_tags && sku.promotion_tags.length}}">
+          <text class="sku-act-tag" wx:for="{{sku.promotion_tags}}" wx:for-item="tag" wx:key="index">{{tag}}</text>
+        </view>
+        <view class="goods-other">
+          <text>价格：<text class="unit-price">￥{{sku.purchase_price}}</text></text>
+          <text>数量：<text>{{sku.num}}</text></text>
+        </view>
+      </view>
+      </view>
+    </view>
+    <!-- 服务类型 -->
+    <view class="service-type">
+      <view class="service"><view>服务类型</view></view>
+      <view class="type">
+        <text class="refund {{type === 'money' ? 'active' : ''}}" bindtap="refundType">退款</text>
+        <text class="return {{type === 'goods' ? 'active' : ''}}" bindtap="returnType" wx:if="{{!isCancel}}">退货</text>
+      </view>
+      <view class="application">
+        <view class="reason">申请原因</view>
+        <view class="select-box" bindtap="showReasonselect">
+          <text class="picker">{{returnForm.refund_reason || '请选择申请原因'}}</text>
+          <icon class="iconfont icon-xiajiantoushixinxiao"></icon>
+          <cover-view class="select_box" wx:if="{{reason_select}}">
+            <cover-view class="select_one" bindtap="reasonSelect" data-picker="{{item}}" wx:for="{{applyReasons}}" wx:key="index">{{item}}</cover-view>
+          </cover-view>
+        </view>
+      </view>
+    </view>
+    <!-- 申请数量 -->
+    <view wx:if="{{type === 'goods'}}" class="item-sales applica-quantity">
+      <view class="item-sales-title">申请数量</view>
+      <view class="quantity-wrapper">
+        <text class="quantity-decrease quantitynum" bindtap="handleUpdateReturnNum" data-syboml="-">-</text>
+        <input class="quantity number" type="number" value="{{returnForm.return_num}}" disabled></input>
+        <text class="quantity-increase quantitynum" bindtap="handleUpdateReturnNum" data-syboml="+">+</text>
+      </view>
+    </view>
+    <!-- 退款方式 -->
+    <view class="item-sales refund-method">
+      <view class="item-sales-title">退款方式</view>
+      <view class="picker" wx:if="{{original_way}}">原路退回</view>
+      <view class="select-box" wx:else bindtap="showAccountselect">
+          <text class="picker">{{apply.accountType(returnForm.account_type) || '请选择退款方式'}}</text>
+          <icon class="iconfont icon-xiajiantoushixinxiao"></icon>
+          <view class="select_box" wx:if="{{account_select}}">
+            <view class="select_one" bindtap="accountSelect" data-picker="ALIPAY">支付宝</view>
+            <view class="select_one" bindtap="accountSelect" data-picker="WEIXINPAY">微信</view>
+            <view class="select_one" bindtap="accountSelect" data-picker="BANKTRANSFER">银行转账</view>
+          </view>
+      </view>
+      <view wx:if="{{returnForm.account_type && returnForm.account_type !== 'BANKTRANSFER' && !original_way}}" class="normal-account">
+        <text class="item-sales-title">退款账户</text>
+        <input value="{{returnForm.return_account}}" bindinput="returnAccount" class="account-input" maxlength="30"></input>
+      </view>
+      <view wx:if="{{returnForm.account_type === 'BANKTRANSFER'}}" class="bank-account">
+        <view class="item-bank-account">
+          <text class="item-sales-title">银行名称</text>
+          <input value="{{returnForm.bank_name}}" bindinput="bankName" class="account-input" maxlength="50"></input>
+        </view>
+        <view class="item-bank-account">
+          <text class="item-sales-title">开 户 行</text>
+          <input value="{{returnForm.bank_deposit_name}}" bindinput="bankDepositAame" class="account-input" maxlength="50"></input>
+        </view>
+        <view class="item-bank-account">
+          <text class="item-sales-title">银行户名</text>
+          <input value="{{returnForm.bank_account_name}}" bindinput="bankaccountName" class="account-input" maxlength="50"></input>
+        </view>
+        <view class="item-bank-account">
+          <text class="item-sales-title">银行账号</text>
+          <input value="{{returnForm.bank_account_number}}" bindinput="bankAccountNumber" class="account-input" maxlength="50"></input>
+        </view>
+      </view>
+    </view>
+    <!-- 退款金额 -->
+    <view class="item-sales refund-money">
+      <text class="item-sales-title">退款金额</text>
+      <text class="price" wx:if="{{isCancel}}">￥{{ returnForm.order_price}}</text>
+      <text class="price" wx:else>￥{{ returnForm.return_money}}</text>
+    </view>
+    <!-- 问题描述 -->
+    <view class="problem">
+      <view class="title">问题描述</view>
+      <view class="description">
+        <textarea placeholder="请您在此描述问题" value="{{returnForm.customer_remark}}" bindinput="bankCustomerRemark" maxlength="500"></textarea>
+        <view><text>{{returnForm.customer_remark.length}}</text><text>/</text><text>500</text></view>
+      </view>
+    </view>
+  <cover-view class="submit-applica" bindtap="handleSubmit">提交申请</cover-view>
+</view>

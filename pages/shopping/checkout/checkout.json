@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "填写订单",
+  "usingComponents": {
+    "checkout-coupons": "./_checkout/coupons/coupons",
+    "checkout-inventory": "./_checkout/inventory/inventory",
+    "checkout-payment": "./_checkout/payment/payment",
+    "prompt": "../../../components/prompt/prompt"
+  }
+}

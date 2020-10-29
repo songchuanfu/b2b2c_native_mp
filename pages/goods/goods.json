@@ -1,0 +1,19 @@
+{
+  "navigationBarTitleText": "商品详情",
+  "usingComponents": {
+    "goods-coupons": "./_goods/coupons/coupons",
+    "goods-specs": "./_goods/specs/specs",
+    "goods-gallery":"./_goods/gallery/gallery",
+    "goods-exchange":"./_goods/exchange/exchange",
+    "goods-promotions":"./_goods/promotions/promotions",
+    "goods-ship":"./_goods/ship/ship",
+    "shop-card":"./_goods/shop-card/shop-card",
+    "goods-params":"./_goods/params/params",
+    "goods-groupbuy-seckill":"./_goods/groupbuy-seckill/groupbuy-seckill",
+    "goods-assemble":"./_goods/assemble/assemble",
+    "goods-comments":"./_goods/comments/comments",
+    "goods-ask":"./_goods/ask/ask",
+    "goods-assemble-order":"./_goods/assemble-order/assemble-order",
+    "goods-distribution":"./_goods/distribution/distribution"
+  }
+}

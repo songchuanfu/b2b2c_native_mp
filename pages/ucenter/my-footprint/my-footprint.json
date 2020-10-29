@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "浏览记录",
+  "usingComponents": {
+    "en-empty": "../../../components/empty/empty",
+    "mp-slideview": "../../../weui-miniprogram/slideview/slideview"
+  }
+}

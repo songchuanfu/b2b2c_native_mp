@@ -1,0 +1,19 @@
+<view class="after-sale">
+  <en-empty wx:if="{{finished && !afterSaleList.length}}">暂无售后</en-empty>
+  <scroll-view wx:else scroll-y="true">
+    <view class="order-item" wx:for="{{afterSaleList}}" wx:key="index">
+      <view class="sn-order-item">
+        售后单号：{{item.sn}}
+      </view>
+      <view class="info-order-item">
+        <view class="info-order-item-info">
+          <view><text>售后状态：</text><text class="status">{{item.refund_status_text}}</text></view>
+          <view><text>退款金额：</text><text class="price">{{item.refund_price}}</text></view>
+        </view>
+        <view class="order-btns">
+          <navigator class="order-btn" url="/pages/ucenter/after-sale/detail/detail?sn={{item.sn}}">查看详情</navigator>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

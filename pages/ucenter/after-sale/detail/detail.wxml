@@ -1,0 +1,52 @@
+<view class="after-sale-detail">
+  <view wx:if="{{detail}}">
+    <view class="order-items">
+      <view class="order-item">
+        <text>订单编号：</text> <text>{{detail.order_sn}}</text>
+      </view>
+      <view class="order-item">
+        <text>售后单号：</text> <text>{{detail.sn}}</text>
+      </view>
+      <view class="order-item">
+        <text>申请时间：</text> <text>{{detail.create_time}}</text>
+      </view>
+      <view class="order-item">
+        <text>售后状态：</text> <text>{{detail.refund_status_text}}</text>
+      </view>
+      <view class="order-item">
+        <text>申请原因：</text> <text>{{detail.refund_reason || '无'}}</text>
+      </view>
+      <view class="order-item">
+        <text>详细描述：</text> <text>{{detail.customer_remark || '无'}}</text>
+      </view>
+      <view class="order-item">
+        <text>商家回复：</text> <text>{{detail.seller_remark || '无'}}</text>
+      </view>
+      <view class="order-item">
+        <text>退款方式：</text> <text>{{detail.refund_way === 'ORIGINAL' ? '原路退回' : (detail.account_type_text || '无')}}</text>
+      </view>
+      <view class="order-item">
+        <text>退款账号：</text> <text>{{detail.refund_way === 'ORIGINAL' ? '原路退回' : (detail.return_account || detail.bank_account_number || '无')}}</text>
+      </view>
+      <view class="order-item">
+        <text>退款金额：</text> <text>{{detail.refund_price}}</text>
+      </view>
+      <text class="hr"></text>
+    </view>
+  </view>
+  <view wx:if="{{skuList}}" class="sku-list">
+    <view class="sku-item" wx:for="{{skuList}}" wx:key="index">
+      <navigator class="goods-image" url="/pages/goods/goods?goods_id={{item.goods_id}}">
+        <image src="{{item.goods_image}}" alt="{{item.goods_name}}"></image>
+      </navigator>
+      <navigator url="/pages/goods/goods?goods_id={{item.goods_id}}">
+        <text class="goods-name">{{item.goods_name}}</text>
+        <view wx:if="item.spec_list" class="sku-spec">{{item.skuName}}</view>
+      </navigator>
+      <view class="goods-info">
+        <view class="price">￥{{item.price}}</view>
+        <view class="goods-num">x{{item.return_num}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,5 @@
+{
+  "usingComponents":{
+    "en-empty":"../../components/empty/empty"
+  }
+}

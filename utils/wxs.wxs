@@ -1,0 +1,66 @@
+// 评论-店铺评分
+function countGradeText(val) {
+  switch (val) {
+    case 5: return '非常好'
+    case 4: return '好'
+    case 3: return '一般'
+    case 2: return '差'
+    case 1: return '非常差'
+    default: return '非常好'
+  }
+}
+
+// 增票资质
+function invoiceStatus(status){
+  switch (status) {
+    case 'NEW_APPLY': return '平台审核中'
+    case 'AUDIT_PASS': return '已通过审核'
+    case 'AUDIT_REFUSE': return '未通过审核'
+  }
+}
+
+//发票类型
+function receiptType(type) {
+  switch (type) {
+    case 'VATORDINARY': return '增值税普通发票'
+    case 'ELECTRO': return '电子普通发票'
+    case 'VATOSPECIAL': return '增值税专用发票'
+    default: return '不开发票'
+  }
+}
+//售后退款方式
+function accountType(val) {
+  switch (val) {
+    case 'ALIPAY': return '支付宝'
+    case 'WEIXINPAY': return '微信'
+    case 'BANKTRANSFER': return '银行转账'
+    default: return ''
+  }
+}
+//购物车活动
+function selectedActivity(list) {
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].is_check === 1) {
+      return list[i].title
+    }
+  }
+  return '不参加活动'
+}
+
+//评论
+function auditStatus(status){
+  switch (status) {
+    case 'WAIT_AUDIT': return '待审核';
+    case 'PASS_AUDIT': return '审核通过';
+    case 'REFUSE_AUDIT': return '审核拒绝'
+  }
+}
+
+module.exports = {
+  countGradeText: countGradeText,
+  invoiceStatus: invoiceStatus,
+  receiptType: receiptType,
+  accountType: accountType,
+  selectedActivity: selectedActivity,
+  auditStatus: auditStatus
+}

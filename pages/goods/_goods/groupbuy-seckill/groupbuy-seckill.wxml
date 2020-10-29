@@ -1,0 +1,22 @@
+<view class="groupbuy-container">
+  <prom-bar
+    wx:if="{{groupbuy}}"
+    title="团购活动"
+    type="groupbuy"
+    price="{{groupbuy.price}}"
+    oldprice="{{groupbuy.original_price}}"
+    endtime="{{groupbuy.end_time}}"
+    bind:count-end="handleCountEnd"
+  >
+  </prom-bar>
+  <prom-bar
+    wx:if="{{seckill}}"
+    title="限时抢购"
+    type="seckill"
+    price="{{seckill.seckill_price}}"
+    oldprice="{{seckill.original_price}}"
+    endtime="{{seckill.distance_end_time}}"
+    bind:count-end="handleCountEnd"
+  >
+  </prom-bar>
+</view>
